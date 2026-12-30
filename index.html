@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Medical Acorns</title>
+  <style>
+    :root {
+      --bg: #090c0a;
+      --card: #121714;
+      --border: #232c26;
+      --text: #eef4f0;
+      --muted: #a6b7ac;
+      --green: #14b85a;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: #0a4723;
+      color: #d5f7e1;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.2; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 16px 0;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--green); }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--amber); }
+    code {
+      background: #1b241e;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+    .callout {
+      border-left: 3px solid var(--amber);
+      padding-left: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">Zero-Storage Architecture</div>
+      <h1>Medical Acorns Privacy Policy</h1>
+      <p class="meta">Effective &amp; Last Updated: December 29, 2026 &middot; Contact: <a href="mailto:medicalacornssupp@gmail.com">medicalacornssupp@gmail.com</a></p>
+    </header>
+
+    <section>
+      <h2>1. Your Data Stays in Your Own Google Account</h2>
+      <p>Medical Acorns is built around a <strong>zero-storage architecture</strong>. Your medical receipts, PDFs, Letters of Medical Necessity (LoMNs), Insurance EOBs, referrals, and expense spreadsheets live exclusively in <strong>your own Google Drive and Google Sheets</strong> using Google's least-privilege per-file OAuth scope (<code>https://www.googleapis.com/auth/drive.file</code>).</p>
+      <ul>
+        <li>JPEG photos are sanitized on your device to strip embedded GPS coordinates and EXIF metadata before upload.</li>
+        <li>Your home address (used only for IRS medical mileage calculations), Drive folder ID, and Sheet ID are encrypted on-device in the Android Keystore or iOS Keychain.</li>
+        <li>Optional biometric/passcode app lock and screen-capture protection help safeguard records on your device.</li>
+      </ul>
+      <p>We do <strong>not</strong> store, view, sell, share, or back up your receipts, PDFs, spreadsheets, or home address on any server we operate.</p>
+    </section>
+
+    <section>
+      <h2>2. Ephemeral OCR &amp; Mileage Processing</h2>
+      <p>When you scan a receipt/document or request driving miles, data passes briefly through our stateless HTTPS proxy on Google Cloud Run <strong>in RAM only</strong>:</p>
+      <ul>
+        <li><strong>Paid Gemini API (OCR):</strong> Used solely to extract structured metadata (date, provider, amount, category/document type, street address). Under Google's <a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Gemini API Additional Terms — Paid Services</a>, data is <strong>not used to train or improve Google's AI models</strong> and is <strong>not reviewed by human reviewers</strong>.</li>
+        <li><strong>Google Maps Routes API Essentials:</strong> Used solely to calculate one-way driving distance. Street addresses are never logged in plaintext and are cached on-device only under SHA-256 hashed keys.</li>
+        <li><strong>Zero-PHI Logs:</strong> Our proxy logs only technical metrics (route, method, HTTP status, latency, OCR tier, page count, plan type, and error status code).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Minimal Metadata We Store</h2>
+      <p>To enforce free starter scans, annual subscription quotas, and once-per-year home-address cooldowns, Cloud Firestore stores <strong>only</strong>:</p>
+      <ul>
+        <li>A one-way SHA-256 hash of your Google account ID (no name or email)</li>
+        <li>Starter and annual scan counters</li>
+        <li>Subscription status and expiration timestamp</li>
+        <li>A hashed timestamp for address-change cooldown enforcement (never the address)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Subscriptions &amp; Payments</h2>
+      <p>Annual subscriptions (<code>medical_acorns_annual</code>) are processed solely by Google Play Billing or Apple In-App Purchase. We never receive or store payment card information.</p>
+    </section>
+
+    <section>
+      <h2>5. HIPAA Clarification</h2>
+      <p class="callout">Medical Acorns is a personal recordkeeping tool and is <strong>not</strong> a HIPAA-covered entity or a Business Associate. We implement HIPAA-aligned technical safeguards (zero developer storage, least-privilege <code>drive.file</code> access, EXIF/GPS stripping, hardware-backed encryption, TLS in transit, biometric lock, and screen protection).</p>
+    </section>
+
+    <section id="deletion">
+      <h2>6. Deletion &amp; Control</h2>
+      <ul>
+        <li>Delete receipts, PDFs, or spreadsheets anytime directly inside your Google Drive and Google Sheets.</li>
+        <li>Sign out inside Medical Acorns to wipe your encrypted local settings (or uninstall the app).</li>
+        <li>Revoke per-file Google access anytime at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
+        <li>To delete your hashed subscription quota record, email <a href="mailto:medicalacornssupp@gmail.com">medicalacornssupp@gmail.com</a> with subject <code>Delete Account Metadata</code> (processed within 30 days).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Children's Privacy &amp; Updates</h2>
+      <p>Medical Acorns is intended for adults managing household HSA/medical expenses and is not directed to children under 13. Material changes to this policy will update the date above and trigger an in-app privacy notice.</p>
+    </section>
+  </main>
+</body>
+</html>
